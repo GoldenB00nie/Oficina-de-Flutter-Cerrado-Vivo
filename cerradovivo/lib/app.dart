@@ -1,5 +1,5 @@
-import 'package:material_ui/material_ui.dart'
-import 'package:cerradovivo/screens/home_page.dart'
+import 'package:material_ui/material_ui.dart';
+import 'package:cerradovivo/pages/home_page.dart';
 
 class CerradoVivoApp extends StatelessWidget {
   const CerradoVivoApp({super.key});
