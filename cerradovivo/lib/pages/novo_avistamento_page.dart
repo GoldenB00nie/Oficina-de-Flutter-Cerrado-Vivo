@@ -17,6 +17,7 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
   final _localController = TextEditingController();
   Especie? _especie;
   int _quantidade = 1;
+  DateTime _data = DateTime.now();
 
   @override
   void dispose() {
@@ -32,7 +33,7 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
         especie: _especie!,
         local: _localController.text,
         quantidade: _quantidade,
-        data: DateTime.now(),
+        data: _data,
       ),
     );
 
@@ -40,6 +41,20 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
       const SnackBar(content: Text('Avistamento registrado com sucesso!')),
     );
     Navigator.pop(context);
+  }
+
+  Future<void> _selectDate(BuildContext context) async {
+    final DateTime? picked = await showDatePicker(
+      context: context,
+      initialDate: _data,
+      firstDate: DateTime(2015, 8),
+      lastDate: DateTime(2100, 8),
+    );
+    if (picked != null && picked != _data) {
+      setState(() {
+        _data = picked;
+      });
+    }
   }
 
   @override
@@ -98,6 +113,12 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
                   icon: const Icon(Icons.add),
                 ),
               ],
+            ),
+            const SizedBox(height: 16),
+            // Data
+            ElevatedButton(
+              onPressed: () => _selectDate(context),
+              child: const Text('Selecione uma data'),
             ),
             const SizedBox(height: 24),
             FilledButton.icon(

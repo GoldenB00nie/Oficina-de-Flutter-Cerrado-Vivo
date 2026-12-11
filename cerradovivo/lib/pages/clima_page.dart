@@ -1,6 +1,8 @@
+import 'package:cerradovivo/models/cidade.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cerradovivo/models/clima.dart';
 import 'package:cerradovivo/services/clima_service.dart';
+import 'package:cerradovivo/data/cidades_data.dart';
 
 class ClimaPage extends StatefulWidget {
   const ClimaPage({super.key});
@@ -12,6 +14,7 @@ class ClimaPage extends StatefulWidget {
 class _ClimaPageState extends State<ClimaPage> {
   final _service = ClimaService();
   late Future<Clima> _future;
+  Cidade _cidadeSelecionada = opcoesCidades[0];
 
   @override
   void initState() {
@@ -20,7 +23,7 @@ class _ClimaPageState extends State<ClimaPage> {
   }
 
   void recarregar() => setState(() {
-    _future = _service.buscar();
+    _future = _service.buscar(_cidadeSelecionada.lat, _cidadeSelecionada.lon);
   });
 
   // Faixas de referência - Defesa civil - Período Seco
@@ -37,6 +40,19 @@ class _ClimaPageState extends State<ClimaPage> {
       appBar: AppBar(
         title: const Text('Clima do Cerrado'),
         actions: [
+          DropdownButtonHideUnderline(
+            child: DropdownButton<Cidade>(
+              value: _cidadeSelecionada,
+              items: opcoesCidades
+                  .map((opcao) => DropdownMenuItem(value: opcao, child: Text(opcao.nome)))
+                  .toList(),
+              onChanged: (novo) {
+                if (novo == null) return;
+                setState(() => _cidadeSelecionada = novo);
+                recarregar();
+              },
+            ),
+          ),
           IconButton(
             tooltip: 'Atualizar',
             onPressed: recarregar,
@@ -90,7 +106,7 @@ class _ClimaPageState extends State<ClimaPage> {
                   backgroundColor: cor.withValues(alpha: 0.15),
                 ),
                 const SizedBox(height: 8),
-                const Text('Local: Brasília-DF'),
+                Text('Local: ${_cidadeSelecionada.nome}'),
               ],
             ),
           );

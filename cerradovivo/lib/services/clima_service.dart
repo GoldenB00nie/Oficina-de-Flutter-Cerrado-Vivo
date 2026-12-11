@@ -7,10 +7,7 @@ import 'package:cerradovivo/models/clima.dart';
 
 class ClimaService {
   // Padrão: Brasília-DF
-  Future<Clima> buscar({
-    double latitude = -15.78,
-    double longitude = -47.93,
-  }) async {
+  Future<Clima> buscar([double latitude = -15.78, double longitude = -47.93]) async {
     final uri = Uri.https('api.open-meteo.com', '/v1/forecast', {
       'latitude': latitude.toString(),
       'longitude': longitude.toString(),
